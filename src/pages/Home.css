@@ -1,0 +1,520 @@
+/* --- Global & Container Settings --- */
+.portfolio-main {
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif; /* Clean professional font */
+}
+
+/* --- Hero Section --- */
+.hero-wrapper {
+  position: relative;
+  padding-top: 100px;
+  background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 70%);
+}
+
+.hero-top-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 50; /* Text stays above everything */
+  position: relative;
+}
+
+.greet {
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: #fff;
+  font-size: 14px;
+}
+
+.main-name {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-top: 17px;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 380px;
+  color: #a0a0a0;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Pink-Purple Gradient Button */
+.hire-btn-gradient {
+  background: linear-gradient(90deg, #8e2de2, #f000ff);
+  border: none;
+  padding: 12px 35px;
+  border-radius: 50px;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 20px rgba(142, 45, 226, 0.3);
+  transition: all 0.3s ease;
+}
+
+.hire-btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(240, 0, 255, 0.4);
+}
+
+.social-wrap {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.social-icons svg:hover {
+  color: #f000ff;
+  transition: 0.3s;
+}
+
+/* --- Visual Layering (The DE SIGN part) --- */
+.visual-center {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none; /* Allows clicking buttons through text gap */
+}
+
+.giant-text {
+  font-size: 18vw;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0px;
+  text-align: center;
+}
+
+.image-gap {
+  display: inline-block;
+  width: 12vw; /* Matches the width of the person's head */
+}
+
+.hero-png-main {
+  position: absolute;
+  bottom: 0;
+  height: 85vh;
+  z-index: 10; /* Image is in the middle layer */
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.text-layer-back { 
+  z-index: 5; /* "DE ER" is behind the image */
+  color: #fff;
+}
+
+.text-layer-front { 
+  z-index: 15; /* "SIGN" is in front of the image */
+  margin-top: -5vw;
+}
+
+/* --- Skills Section --- */
+.skills-section {
+  padding: 120px 0;
+  background-color: #050505;
+}
+
+.bg-letter {
+  position: absolute;
+  font-size: 12rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.02);
+  top: -80px;
+  left: -20px;
+  z-index: 0;
+}
+
+.section-title {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  font-size: 2.5rem;
+}
+
+.circular-chart {
+  max-width: 140px;
+  margin: 0 auto;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 2.8;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: #ffcc00; /* Professional Gold */
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+
+.percentage {
+  fill: #fff;
+  font-size: 0.5rem;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.skill-name {
+  color: #888;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* ===========================================
+   FINAL MOBILE RESPONSIVE FIXES
+   =========================================== */
+
+@media (max-width: 991px) {
+  .hero-wrapper {
+    padding-top: 80px;
+    min-height: 100vh;
+  }
+
+  .hero-top-flex {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .bio-box {
+    text-align: left !important;
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  .social-wrap {
+    justify-content: flex-start;
+  }
+
+  /* Adjusting the visual overlap for small screens */
+  .visual-center {
+    position: relative;
+    height: 500px;
+    margin-top: 50px;
+  }
+
+  .hero-png-main {
+    height: 450px;
+    bottom: 20px;
+  }
+
+  .giant-text {
+    font-size: 10vw;
+    letter-spacing: 10px;
+  }
+
+  .image-gap {
+    width: 10vw;
+  }
+
+  .text-layer-front {
+    margin-top: -12vw;
+  }
+
+  .skills-section {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-name {
+    font-size: 2.2rem;
+  }
+  
+  .giant-text {
+    font-size: 30vw;
+  }
+
+  .hero-png-main {
+    height: 380px;
+  }
+}
+/* Reference Section */
+.reference-section {
+  background-color: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-container {
+  position: relative;
+  height: 450px; /* Space for cards to overlap */
+  margin-top: 50px;
+}
+
+.testimonial-card {
+  background: #111;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #222;
+  width: 100%;
+  max-width: 450px;
+  position: absolute;
+  transition: 0.4s ease;
+}
+
+.card-style-1 {
+  left: 0;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card-style-2 {
+  right: 0;
+  top: 150px; /* Neeche aur side par staggered */
+  z-index: 1;
+  background: #0a0a0a;
+}
+
+.quote-icon {
+  font-size: 50px;
+  color: #ffcc00;
+  line-height: 1;
+  font-family: serif;
+  margin-bottom: -10px;
+}
+
+.ref-text {
+  color: #ccc;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ref-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.ref-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #ffcc00;
+}
+
+.ref-name {
+  margin: 0;
+  font-weight: 700;
+  color: #fff;
+}
+
+.ref-role {
+  font-size: 12px;
+  color: #666;
+}
+
+.deco-stars {
+  position: absolute;
+  right: 10%;
+  top: 50px;
+  color: #ffcc00;
+  font-size: 24px;
+  display: flex;
+  gap: 10px;
+  opacity: 0.5;
+}
+
+/* Reference Mobile Responsive */
+@media (max-width: 991px) {
+  .testimonial-container {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .testimonial-card {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    max-width: 100%;
+  }
+
+  .deco-stars {
+    display: none;
+  }
+}
+/* Work Section */
+.work-section {
+  background-color: #000;
+  padding-bottom: 150px;
+}
+
+.category-title {
+  color: #d17a22; /* Brownish-Orange color from image */
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px; /* Space between columns */
+  position: relative;
+  margin-top: 50px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Diagonal alignment like your image */
+.card-2 { margin-top: 150px; } /* Dusra card neeche */
+.card-4 { margin-top: 150px; } /* Chotha card neeche */
+
+.project-img-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Large Ghost Numbers (1, 2, 3, 4) */
+.bg-number {
+  position: absolute;
+  font-size: 15rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05); /* Very light ghost color */
+  z-index: 1;
+  bottom: -40px;
+}
+
+.app-img {
+  width: 220px; /* Standard mobile screen width */
+  height: auto;
+  z-index: 2;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .app-img {
+  transform: translateY(-10px);
+}
+
+.p-title {
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.p-desc, .p-sub {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+  
+  .card-2, .card-4 { margin-top: 0; }
+  
+  .bg-number {
+    font-size: 10rem;
+  }
+
+  .app-img {
+    width: 180px;
+  }
+}
+.app-img {
+  width: 200px; 
+  height: 400px; /* Mobile screen ratio */
+  object-fit: cover; /* Image stretch nahi hogi */
+  border-radius: 30px; /* Round corners like a phone */
+  border: 4px solid #1a1a1a; /* Mobile frame effect */
+  z-index: 2;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.7));
+}
+/* Desktop Projects Styling */
+.desktop-section { background-color: #000; }
+
+.desktop-project-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mockup-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.mockup-frame {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 20px 20px 5px 5px;
+  border: 2px solid #333;
+  box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+}
+
+.web-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.bg-number-lg {
+  position: absolute;
+  right: -50px;
+  bottom: -30px;
+  font-size: 12rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  z-index: -1;
+}
+
+.web-title { color: #fff; font-weight: 700; margin-top: 30px; }
+.web-desc { color: #888; max-width: 600px; margin: 0 auto; font-style: italic; }
+
+.full-preview {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  opacity: 0.8;
+}
+
+.preview-img { width: 100%; height: auto; transition: 0.5s; }
+.full-preview:hover .preview-img { transform: scale(1.02); opacity: 1; }
